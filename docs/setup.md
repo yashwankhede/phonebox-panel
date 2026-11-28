@@ -1,5 +1,15 @@
 # Setup
 
+Fast path:
+
+```bash
+./install.sh --city "Your city" --hosts <address-the-phone-can-reach> --yes
+```
+
+That is everything below, automated: agent download and checksum, systemd unit, scripts, settings,
+firewall, pairing QR. The rest of this file is what the installer does and how to do it by hand when
+a step fails.
+
 Tested on Ubuntu 24.04 with an old Android phone on the same tailnet. The agent is a .NET service
 that serves a dashboard on `127.0.0.1:8765` and a TLS listener on `0.0.0.0:8766` for the phone.
 

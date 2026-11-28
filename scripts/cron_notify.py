@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""Push finished Hermes cron runs to the PhoneBox desk panel.
+"""Push finished scheduled-job runs to the PhoneBox desk panel.
 
-Hermes writes one markdown file per run under ~/.hermes/cron/output/<job>/.
-This watcher notices new files and pushes a short notification to the panel,
-so results show up on the desk without opening Telegram. Silent runs (no
-output, nothing to say) are skipped so the inbox stays useful.
+Many schedulers (Hermes cron among them) write one markdown file per run under a per-job
+directory. This watcher notices new files and pushes a short notification to the panel, so
+results land on the desk instead of only in a chat app. Runs with nothing to say are skipped so
+the inbox stays useful.
 
-State lives in /root/phonebox/.cron-notify-state.json (highest mtime seen).
+Environment:
+  CRON_OUTPUT_DIR   where run output is written (default ~/.hermes/cron/output)
+  CRON_STATE_FILE   highest mtime already pushed (default next to this script, .cron-notify-state.json)
+  PHONEBOX_CONFIG   panel settings file (default ~/.config/PhoneBox/config.json)
+  PHONEBOX_AGENT    agent base URL (default http://127.0.0.1:8765)
 """
 import json
 import os
@@ -15,9 +19,13 @@ import sys
 import time
 import urllib.request
 
-OUTPUT_DIR = "/root/.hermes/cron/output"
-STATE_FILE = "/root/phonebox/.cron-notify-state.json"
-PB_CFG = "/root/.config/PhoneBox/config.json"
+HOME = os.path.expanduser("~")
+OUTPUT_DIR = os.environ.get("CRON_OUTPUT_DIR", os.path.join(HOME, ".hermes", "cron", "output"))
+STATE_FILE = os.environ.get("CRON_STATE_FILE",
+                            os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                         ".cron-notify-state.json"))
+PB_CFG = os.environ.get("PHONEBOX_CONFIG", os.path.join(HOME, ".config", "PhoneBox", "config.json"))
+AGENT = os.environ.get("PHONEBOX_AGENT", "http://127.0.0.1:8765")
 POLL_SEC = 30
 MAX_BODY = 220
 
@@ -33,7 +41,7 @@ def panel_token():
 
 def notify(title, body):
     req = urllib.request.Request(
-        "http://127.0.0.1:8765/api/notify",
+        f"{AGENT}/api/notify",
         data=json.dumps({"title": title, "body": body}).encode(),
         method="POST",
         headers={"Content-Type": "application/json",
