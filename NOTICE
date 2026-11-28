@@ -1,0 +1,11 @@
+This repository contains configuration, documentation and host-side helper scripts for
+PhoneBox, an Android desk-panel app that is a separate project.
+
+PhoneBox (https://github.com/ersinkoc/phonebox) is MIT licensed and belongs to its author. No
+PhoneBox source is redistributed here: the app is installed from its upstream releases, and this
+repository only carries settings, shells out to its HTTP API, and documents the parts of a
+headless deployment that are not obvious from the app itself.
+
+Scripts in `scripts/` and `actions/` are original to this repository unless noted in the file
+header. Docstrings that describe upstream behaviour were written from testing against a live
+install and carry no upstream code.

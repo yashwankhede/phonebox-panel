@@ -1,0 +1,8 @@
+*.png
+!docs/*.png
+.venv/
+__pycache__/
+*.pyc
+config/config.json
+*.state.json
+.cron-notify-state.json
