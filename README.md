@@ -13,7 +13,7 @@ upstream releases and this repo drives its HTTP API.
 Paste this into Hermes, Claude, ChatGPT or any agent with shell access to the host:
 
 ```
-Install this skill: https://raw.githubusercontent.com/yashwankhede/phonebox-panel/master/SKILL.md
+Install this skill: https://raw.githubusercontent.com/yashwankhede/phonebox-panel/refs/heads/master/SKILL.md
 ```
 
 The agent gets the whole procedure, the flags that make it non-interactive, and the failure modes
